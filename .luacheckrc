@@ -38,6 +38,9 @@ read_globals = {
     "strtrim",
     "debugprofilestop",
     "geterrorhandler",
+    "seterrorhandler",
+    "debugstack",
+    "date",
     "time",
 
     -- Client constants
@@ -105,6 +108,7 @@ read_globals = {
     "UIParent",
 
     -- Namespaced API
+    "C_AddOns",
     "C_CurrencyInfo",
     "C_Item",
     "C_Map",
@@ -119,6 +123,7 @@ read_globals = {
 
     -- Loose API functions
     "GetBuildInfo",
+    "GetLocale",
     "GetCursorPosition",
     "GetMinimapShape",
     "GetMaxPlayerLevel",

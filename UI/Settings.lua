@@ -136,6 +136,23 @@ local function AddOptions()
     end, "Empties what Worth It has learned. Your options stay as they are. It asks first.")
 
     AddHeader(SOURCE_NOTES[ns.Source.Status()])
+
+    -- Last on the page, where people look for them: a way to report a
+    -- fault, and somewhere to send ideas. Both windows open over this one.
+    AddButton(
+        "Something wrong?",
+        "Report a problem",
+        ns.ShowReport,
+        "Gathers what's needed to track a fault down into a box you can copy, and says "
+            .. "where to paste it. Includes no character names, realm or gold."
+    )
+    AddButton(
+        "Ideas or questions?",
+        "Share an idea",
+        ns.ShowIdeas,
+        "The address of the board where Flight Path Labs hears ideas and answers questions, "
+            .. "ready to copy."
+    )
 end
 
 --- Opens the game's Options window on Worth It's page.
@@ -171,6 +188,10 @@ SlashCmdList.WORTHITQUESTS = function(message)
         ns.Probe.Chain(tonumber(rest))
     elseif word == "options" or word == "config" then
         ns.OpenOptions()
+    elseif word == "report" or word == "bug" then
+        ns.ShowReport()
+    elseif word == "idea" or word == "ideas" or word == "feedback" then
+        ns.ShowIdeas()
     else
         ns.Window.Toggle()
     end

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Report a problem and Share an idea, from two buttons at the foot of the
+  options and from /worth report and /worth idea. The report gathers what's
+  needed to track a fault down, with no character names, realm or gold,
+  ready to copy into a new issue. Errors in Worth It's own code are noted
+  for it, and you're told once if one happens.
+
 ## 0.1.0
 
 First version.

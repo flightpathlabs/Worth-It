@@ -45,12 +45,21 @@ local handlers = {}
 
 -- One handler failing shouldn't stop the others hearing the same event, so
 -- each runs on its own and an error is reported without unwinding the rest.
+--
+-- A note of the failure is kept first, with where it happened, so that a
+-- bug report can carry it (see ns.NoteError in Database.lua and
+-- UI\Report.lua). The error still reaches the game as it always did.
+local function OnError(message)
+    if ns.NoteError then
+        -- Keeping the note must never be what breaks.
+        pcall(ns.NoteError, message, debugstack(2, 12, 0))
+    end
+    return geterrorhandler()(message)
+end
+
 local function Dispatch(list, ...)
     for _, handler in ipairs(list) do
-        local ok, message = pcall(handler, ...)
-        if not ok then
-            geterrorhandler()(message)
-        end
+        xpcall(handler, OnError, ...)
     end
 end
 
